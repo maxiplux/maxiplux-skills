@@ -1,0 +1,18 @@
+# Memory log
+
+<!--
+Append-only, newest last. One entry per event: a handoff, an incident, a curation pass or a note.
+Durable facts are promoted to a one-line entry in a MEMORY.md index. Entries older than 90 days are
+removed during curation.
+
+Header format, kept greppable:
+  ## [YYYY-MM-DD] kind | scope | title        kind: handoff · incident · curate · note
+Latest entries:
+  grep "^## \[" .memory/log.md | tail -5
+
+A handoff entry lists the current state and the next concrete step.
+An incident entry lists the cause, the fix and its PR or commit.
+-->
+
+## [{{TODAY}}] note | repo | Agent memory initialized
+- Scaffolded with the agent-memory-by-max skill.

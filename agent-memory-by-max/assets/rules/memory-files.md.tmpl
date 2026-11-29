@@ -1,0 +1,18 @@
+---
+paths:
+  - "**/MEMORY.md"
+  - "**/.memory/**/*.md"
+---
+
+# Editing memory files
+
+- One line per index entry: `- [YYYY-MM-DD][human|agent|incident][scope] fact → evidence`. Root entries need a scope tag. Package entries do not.
+- Prefer editing or merging an existing line over adding a new one.
+- Never add anything derivable from the code, git history, manifests or the README, and nothing already stated in `AGENTS.md`.
+- Never add secrets, tokens, credentials or customer data.
+- Mark a decision as superseded (strikethrough and a link) instead of rewriting it.
+- When memory contradicts the code, the code wins: fix or delete the entry in the same change.
+- Do not delete a `[human]` entry without asking.
+- For more than one line, create a file in `.memory/decisions/` or `.memory/topics/` from its `_TEMPLATE.md` and link it from the index. A detail file with no index line is an orphan.
+- Handoffs and incidents are appended to `.memory/log.md` under a `## [YYYY-MM-DD] kind | scope | title` header.
+- Budgets: root index 150 lines, package index 80, topic file 100. Afterwards run: {{CHECK_CMD_CODE}}

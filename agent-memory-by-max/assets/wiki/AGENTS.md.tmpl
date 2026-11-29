@@ -1,0 +1,35 @@
+# AGENTS.md — {{WIKI_DIR}} (knowledge wiki)
+
+<!-- The schema for this wiki. It applies only when an agent works in this folder.
+Based on the LLM Wiki pattern: the agent writes and maintains the wiki, people curate the sources. -->
+
+## What belongs here
+- Knowledge that lives OUTSIDE the code and is expensive to re-read: domain rules, vendor API notes, regulations, research, meeting outcomes, specs.
+- Never summaries of this repository's code. Code changes daily and a summary of it goes stale. Facts about the code go in `MEMORY.md`.
+
+## Layout
+- `raw/` — source documents. Read them. Never edit them.
+- `index.md` — the catalog: one line per page, grouped by category. Read it first.
+- `log.md` — append-only record of ingests, queries and lint passes.
+- `<category>/<page>.md` — wiki pages. Lowercase, hyphenated file names.
+
+## Page format
+```markdown
+---
+summary: "<one line>"
+sources: [raw/<file>, <url>]
+updated: YYYY-MM-DD
+---
+# <Title>
+<content, with a link to every related page and a source for every claim>
+```
+
+## Operations
+- **Ingest** a source: read it, write or update a summary page, update the pages it affects, add new pages to `index.md`, append `## [YYYY-MM-DD] ingest | <title>` to `log.md`.
+- **Query**: read `index.md`, open the relevant pages, answer with links to them. File a useful answer back as a page.
+- **Lint**: look for contradictions, stale claims, pages missing from `index.md`, and missing cross-links. Append `## [YYYY-MM-DD] lint | <result>` to `log.md`.
+
+## Rules
+- Every claim names its source. When two sources disagree, say so on the page; do not pick one silently.
+- No secrets, credentials or customer data.
+- Keep `index.md` complete: a page that is not in the index is an orphan.

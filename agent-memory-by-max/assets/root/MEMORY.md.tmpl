@@ -1,0 +1,64 @@
+# MEMORY.md — {{REPO_NAME}} (root)
+
+<!--
+Committed, team-shared memory for coding agents. Scaffolded by the agent-memory-by-max skill.
+
+AGENTS.md / CLAUDE.md = RULES. Humans write them. "Always / never."
+MEMORY.md             = LEARNINGS. Agents write them, humans review them in pull requests. "We found / we decided."
+When a learning becomes a rule everyone must follow, move it to AGENTS.md and delete it here.
+
+This file is an INDEX: one line per entry, detail in .memory/. Budget: 150 lines.
+Only repo-wide knowledge here. Package knowledge goes in <package>/MEMORY.md.
+
+DO NOT STORE: anything derivable from the code, git log, manifests or the README; anything already
+in AGENTS.md; secrets or customer data; session chatter; guesses.
+-->
+
+> Last curated: {{TODAY}} · Budget: 150 lines · Lint: {{CHECK_CMD_CODE}}
+
+## Agent protocol
+- **Before a task:** read this file, then the `MEMORY.md` of each package you will touch, then only the `.memory/` files whose index line is relevant.
+- **After a task:** if you learned something non-obvious that a future session would otherwise rediscover the hard way, add ONE line in the right section, plus a `.memory/` file if it needs more than a line. Prefer editing an existing line over adding one.
+- **When memory contradicts the code:** the code wins. Fix or delete the entry in the same change.
+- **Never** delete a `[human]` entry without asking. Never store secrets.
+- **Private tool memory** (for example Claude Code auto memory) is for personal preferences. Project knowledge goes here, where every agent and teammate can read it.
+- **Stopping mid-task:** append a handoff entry to `.memory/log.md`.
+
+Entry format: `- [YYYY-MM-DD][source][scope] fact → evidence`
+- `source`: `human` (a person said it) · `agent` (an agent observed and verified it) · `incident` (learned from a failure)
+- `scope`: `repo` · `pkg:<name>` · `cross:<a>↔<b>`
+- `evidence`: a path, PR, commit, command or `.memory/` file that proves it
+
+## Monorepo map
+<!-- Only relationships the code does not make obvious. Not a directory listing.
+Example: - [2026-01-15][human][cross:web↔api] `web` calls `api` only through the generated client in `packages/api-client` → `.memory/topics/api-contract.md` -->
+
+## Decisions
+<!-- Newest first. Supersede with ~~strikethrough~~ and a link to the newer decision. Never rewrite silently. -->
+- [{{TODAY}}][human][repo] Adopted layered agent memory: rules in AGENTS.md, learnings in MEMORY.md, detail in `.memory/` → `.memory/decisions/{{TODAY}}-adopt-layered-agent-memory.md`
+
+## Gotchas
+<!-- Looks wrong but is right, or looks right but breaks.
+Example: - [2026-02-03][incident][pkg:billing] Flyway V12 collided because `api` and `billing` share a schema; number migrations per service → `.memory/topics/migrations.md` -->
+
+## Cross-package contracts
+<!-- Example: - [2026-02-10][human][cross:api↔worker] The `OrderCreated` event schema must change in both packages in one PR → `packages/events/order-created.json` -->
+
+## Environment and tooling
+<!-- Example: - [2026-03-01][agent][repo] The root `test` task rebuilds every package; run tests from the package folder → `package.json` -->
+
+## Specs and workflow
+<!-- Where specs live, which spec governs which area, and approved deviations from a spec. -->
+
+## External references
+<!-- Things outside the repo that an agent cannot discover: tracker, dashboards, runbooks. No credentials. -->
+{{WIKI_LINE}}
+
+## Open questions
+<!-- Agents park uncertainty here instead of guessing. A human answers; the answer moves to Decisions.
+Example: - [2026-03-05][agent][pkg:api] Is the v1 `/orders` endpoint still used by the mobile app? Blocks its removal. -->
+
+## Detail files
+- `.memory/decisions/` — one file per decision
+- `.memory/topics/` — deeper notes behind an index line
+- `.memory/log.md` — append-only handoffs and incidents, newest last
