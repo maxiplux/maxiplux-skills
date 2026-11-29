@@ -2,7 +2,7 @@
 
 **Build understandable screens, useful AI features, and maintainable applications.**
 
-Four reusable coding-agent skills and an illustrated handbook called **Design without guessing**. Start with a task, choose the guidance you need, and check the result. You do not need a design background to follow the handbook; the code examples use Spring Boot and Angular.
+Five reusable coding-agent skills and an illustrated handbook called **Design without guessing**. Start with a task, choose the guidance you need, and check the result. You do not need a design background to follow the handbook; the code examples use Spring Boot and Angular.
 
 **[Read the interactive handbook →](https://maxiplux.github.io/maxiplux-skills-handbook/)** · [Download the offline HTML](https://maxiplux.github.io/maxiplux-skills-handbook/desing/guide-lines.html) · [Read the Markdown chapters](./desing/guide-lines)
 
@@ -17,6 +17,7 @@ The handbook includes a tool chooser, an API-state demo, enlargable illustration
 | Build a public product or company website | Start with Taste; use a visual reference if you need direction |
 | Organize a Spring Boot or Angular feature | Choose one of the [included skills](#skills-in-this-repository) |
 | Evaluate or fix an existing web or mobile screen | Run `/design-principles-review-by-max evaluate <target>` ([guide](./custom-design-skills/README.md)) |
+| Give your coding agents a memory that lasts between sessions | Run `/agent-memory-by-max init` in your repository ([guide](./agent-memory-by-max/README.md)) |
 | Extract fields or summarize text with a model | Read [AI Agents](./desing/ai-agents.md), then use the Spring AI skill |
 | Connect the frontend, model, and backend | Follow the [complete invoice workflow](#one-example-from-screen-to-database) |
 
@@ -45,7 +46,7 @@ Choose a tool by the job it needs to do:
 | **[Web Design Guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines)** | Review UI code against web-interface rules | Actual UI files or file patterns |
 | **[getdesign.md](https://getdesign.md/design-md)** | Find a visual reference to adapt | One relevant example and the ideas you want to borrow |
 
-Taste and Impeccable overlap; these are suggested starting points. Keep your existing framework and component library. getdesign.md is a reference catalog, not a skill installer. These UI tools are external resources; the three local skills are listed below.
+Taste and Impeccable overlap; these are suggested starting points. Keep your existing framework and component library. getdesign.md is a reference catalog, not a skill installer. These UI tools are external resources; the local skills are listed below.
 
 ![An annotated invoice screen shows a clear task, visual hierarchy, grouped controls, readable amounts, keyboard focus, a responsive layout, and loading, empty, and error states.](./desing/assets/ui-review-map.png)
 
@@ -103,11 +104,29 @@ A **skill** is a folder containing instructions and optional references, scripts
 | **[spring-boot-ai](./spring-boot-ai/SKILL.md)** | Spring AI `ChatClient`, typed output, external prompt templates, and broader Spring Boot patterns | “Extract invoice fields into a validated draft for user review.” |
 | **[angular-vertical-slice](./angular-vertical-slice/SKILL.md)** | Organize Angular API access, feature components, state, routes, and tests | “Add an invoices feature using the project's Angular conventions.” |
 | **[design-principles-review-by-max](./custom-design-skills/design-principles-review-by-max/SKILL.md)** | Evaluate a web or mobile UI against Rams, Nielsen, Shneiderman, and W3C WAI design principles; plan and apply fixes; re-evaluate. Works in Claude Code, Codex and Antigravity | `/design-principles-review-by-max evaluate src/app/invoices` |
+| **[agent-memory-by-max](./agent-memory-by-max/SKILL.md)** | Set up and maintain committed, team-shared memory for coding agents in a repository or monorepo: a `MEMORY.md` index per package, wired into `AGENTS.md` and `CLAUDE.md`, with a linter. Works in Claude Code, Codex and Antigravity | `/agent-memory-by-max init apps/api apps/web` |
 
 Design skills live in [custom-design-skills/](./custom-design-skills/), which also explains how to add another one. To install the design review skill without cloning this repository, run this inside your application project; use `--agent codex` or `--agent antigravity` for those agents (see the [full guide](./custom-design-skills/README.md#install) and its [cookbook of commands](./custom-design-skills/README.md#cookbook-ready-to-copy-commands)):
 
 ```bash
 npx skills add maxiplux/maxiplux-skills --skill design-principles-review-by-max --agent claude-code --copy --yes
+```
+
+### Memory for coding agents
+
+A coding agent starts every session with an empty context. **agent-memory-by-max** gives a repository a memory that is committed to Git, reviewed in pull requests, and shared by every agent and teammate. It keeps rules and learnings apart:
+
+| File | Written by | Holds |
+| --- | --- | --- |
+| `AGENTS.md` | People | Rules: commands, conventions, boundaries |
+| `CLAUDE.md` | People | Two import lines, so Claude Code loads the rules and the memory |
+| `MEMORY.md` | Agents; people review it | Learnings, one line each: decisions, gotchas, contracts, open questions |
+| `.memory/` | Agents | Decision records, topic notes and a log |
+
+In a monorepo each package has its own `MEMORY.md`, loaded only when an agent works there. Install it with one line inside your repository, then run `/agent-memory-by-max init` in a new agent session. Your existing `AGENTS.md` and `CLAUDE.md` are kept; the skill only appends a short block to them. Use `--agent codex` or `--agent antigravity` for those agents (see the [full guide](./agent-memory-by-max/README.md), its [commands](./agent-memory-by-max/README.md#commands) and the [linter](./agent-memory-by-max/README.md#the-linter)):
+
+```bash
+npx skills add maxiplux/maxiplux-skills --skill agent-memory-by-max --agent claude-code --copy --yes
 ```
 
 When combining the Spring skills, let VSA guide structure and HTTP boundaries, and the AI references guide prompts and model integration. Preserve the project's agreed framework, migration tool, error contract, and logging policy when examples differ.
@@ -150,7 +169,7 @@ bash ./install.sh --project /path/to/my-spring-app --skill spring-boot-vsa
 bash ./install.sh --personal
 ```
 
-Both installers default to the two Spring skills. To install Angular explicitly, use `-Skill angular-vertical-slice` in PowerShell or `--skill angular-vertical-slice` in Bash. To install the design review skill, use `-Skill design-principles-review-by-max` or `--skill design-principles-review-by-max`; the installers find it inside `custom-design-skills/`. Add `--agent codex` or `--agent antigravity` (`-Agent` in PowerShell) to install into `.agents/skills/` for those agents. `-Force` / `--force` replaces an existing installed copy; omit it to keep the overwrite prompt.
+Both installers default to the two Spring skills. To install Angular explicitly, use `-Skill angular-vertical-slice` in PowerShell or `--skill angular-vertical-slice` in Bash. To install the design review skill, use `-Skill design-principles-review-by-max` or `--skill design-principles-review-by-max`; the installers find it inside `custom-design-skills/`. To install the agent memory skill, use `-Skill agent-memory-by-max` or `--skill agent-memory-by-max`. Add `--agent codex` or `--agent antigravity` (`-Agent` in PowerShell) to install into `.agents/skills/` for those agents. `-Force` / `--force` replaces an existing installed copy; omit it to keep the overwrite prompt.
 
 ### Codex: use the Skills CLI
 
@@ -254,6 +273,7 @@ This regenerates the [offline HTML](./desing/guide-lines.html), prepares a compl
 | [spring-boot-vsa/](./spring-boot-vsa/) | Architecture skill, examples, Python scaffolding, and templates |
 | [angular-vertical-slice/](./angular-vertical-slice/) | Angular skill, references, and scaffolding |
 | [custom-design-skills/](./custom-design-skills/) | Design skills, starting with the design principles review skill |
+| [agent-memory-by-max/](./agent-memory-by-max/) | Agent memory skill: templates, scaffold and lint scripts, and its guide |
 | [desing/](./desing/) | Three handbook chapters, illustrations, and generated HTML |
 | [desing/handbook/](./desing/handbook/) | HTML shell, styles, diagrams, and build scripts |
 | [install.ps1](./install.ps1) / [install.sh](./install.sh) | Claude Code installers |

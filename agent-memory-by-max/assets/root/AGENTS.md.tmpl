@@ -1,0 +1,24 @@
+# AGENTS.md — {{REPO_NAME}}
+
+<!-- Rules only. Keep under about 100 lines. Learnings and decisions go in MEMORY.md.
+Replace every <placeholder> with a fact checked in this repository, or delete the line. -->
+
+## Monorepo structure
+- `<apps/name>/` — <deployable service>
+- `<packages/name>/` — <shared library>
+
+## Setup and commands
+- Install: `<command>`
+- Build all: `<command>` · Build one package: `<command>`
+- Test all: `<command>` · Test one package: `<command>`
+- Lint and format: `<command>` (must pass before committing)
+
+## Conventions
+- <commit message convention>
+- <pull request scope rule, for example one PR per package unless a cross-package contract changes>
+
+## Boundaries
+- <generated code or paths that must not be edited>
+- <changes that need a person's approval first>
+
+{{MEMORY_SECTION}}

@@ -8,6 +8,7 @@
 #   ./install.sh --skill spring-boot-vsa --personal
 #   ./install.sh --skill design-principles-review-by-max --project /path/to/proj
 #   ./install.sh --skill design-principles-review-by-max --agent antigravity --project /path/to/proj
+#   ./install.sh --skill agent-memory-by-max --project /path/to/proj
 #   ./install.sh --personal --force            # overwrite without asking
 #
 set -euo pipefail
@@ -42,7 +43,7 @@ Options:
   --skill NAME          Only install the named skill. Repeat for multiple.
                         Default: spring-boot-ai and spring-boot-vsa.
                         Also available: angular-vertical-slice,
-                        design-principles-review-by-max.
+                        design-principles-review-by-max, agent-memory-by-max.
   --force               Overwrite existing target dirs without prompting.
   -h, --help            Show this help.
 EOF
@@ -146,5 +147,6 @@ for skill in "${skills[@]}"; do
     spring-boot-ai)         echo '  - "how do I parse this LLM JSON into a Java record"   (uses spring-boot-ai)' ;;
     angular-vertical-slice) echo '  - "add an invoices feature using our Angular conventions"   (uses angular-vertical-slice)' ;;
     design-principles-review-by-max) echo "  - ${prefix}design-principles-review-by-max help" ;;
+    agent-memory-by-max)    echo "  - ${prefix}agent-memory-by-max init" ;;
   esac
 done

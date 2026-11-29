@@ -1,0 +1,28 @@
+---
+id: YYYY-MM-DD-<slug>
+status: accepted        # proposed | accepted | superseded
+superseded_by:          # id of the newer decision, if any
+scope: repo             # repo | pkg:<name> | cross:<a>↔<b>
+source: human           # human | agent | incident
+spec: <spec id, or n/a>
+modified: YYYY-MM-DD
+---
+
+# <Decision title>
+
+## Context
+<!-- Two to four lines: the problem and the constraint that forced a choice. -->
+
+## Decision
+<!-- One or two lines: what was chosen. -->
+
+## Alternatives rejected
+- <Option> — rejected because <reason>
+
+## Consequences for agents
+<!-- The part that matters most: what an agent must do or avoid because of this. -->
+- Do: <...>
+- Don't: <...>
+
+## Evidence
+- PR, commit or issue: <link>

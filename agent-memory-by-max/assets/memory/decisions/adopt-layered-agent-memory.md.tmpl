@@ -1,0 +1,34 @@
+---
+id: {{TODAY}}-adopt-layered-agent-memory
+status: accepted
+superseded_by:
+scope: repo
+source: human
+spec: n/a
+modified: {{TODAY}}
+---
+
+# Adopt layered agent memory
+
+## Context
+Every agent session starts with an empty context. When rules and learnings share one instruction
+file, the file grows past the size agents follow reliably, and package knowledge gets lost in it.
+
+## Decision
+Keep three layers. `AGENTS.md` holds human-written rules for every tool. `CLAUDE.md` is a thin file
+that imports `AGENTS.md` and `MEMORY.md`. `MEMORY.md` is an agent-maintained, human-reviewed index
+of learnings, with detail in `.memory/`. Each package can have its own set; the nearest file wins.
+
+## Alternatives rejected
+- One root instruction file with everything — rejected: too long to follow, and it loads every package's context.
+- A tool's private memory only — rejected: it is local to one machine, not committed, and invisible to other tools and teammates.
+- A full LLM-written wiki of the codebase — rejected: code changes daily, so summaries of it go stale. A wiki fits knowledge outside the code.
+
+## Consequences for agents
+- Do: read the root and package `MEMORY.md` before starting. Add one-line, dated entries with evidence afterwards.
+- Do: lint memory files after editing them.
+- Don't: repeat anything from `AGENTS.md`, or store anything derivable from the code.
+- Don't: keep project knowledge in a tool's private memory.
+
+## Evidence
+- Scaffolded by the agent-memory-by-max skill: https://github.com/maxiplux/maxiplux-skills/tree/main/agent-memory-by-max

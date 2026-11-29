@@ -9,6 +9,7 @@
     .\install.ps1 -Personal -Skill spring-boot-vsa -Force
     .\install.ps1 -Project C:\code\my-app -Skill design-principles-review-by-max
     .\install.ps1 -Project C:\code\my-app -Skill design-principles-review-by-max -Agent antigravity
+    .\install.ps1 -Project C:\code\my-app -Skill agent-memory-by-max
 
 .PARAMETER Agent
     The coding agent: claude (default), codex or antigravity.
@@ -126,5 +127,6 @@ foreach ($name in $Skill) {
         'spring-boot-ai'         { Write-Host '  - "how do I parse this LLM JSON into a Java record"   (uses spring-boot-ai)' }
         'angular-vertical-slice' { Write-Host '  - "add an invoices feature using our Angular conventions"   (uses angular-vertical-slice)' }
         'design-principles-review-by-max' { Write-Host "  - ${Prefix}design-principles-review-by-max help" }
+        'agent-memory-by-max'    { Write-Host "  - ${Prefix}agent-memory-by-max init" }
     }
 }
